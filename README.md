@@ -46,4 +46,20 @@ Instead of asking predefined questions, the system uses Generative AI to underst
 
 *Note: AI evaluation and reporting features are under active development.*
 
+
+## 📸 Application Screenshots
+
+
+### Login Screen
+![Resume Upload](screenshots/login_screen.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+
+### Interview Screen
+![Interview](screenshots/interview.png)
+
+
+
 ## 🛠
