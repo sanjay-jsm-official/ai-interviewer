@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Technical Interview</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.3);
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            background: #22c55e;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .ai-label {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .feedback {
+            background: #ecfdf5;
+            border-left: 5px solid #16a34a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .loading {
+            display: none;
+            color: #7c3aed;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🤖 AI Technical Interview</h1>
+
+        <p>
+            Question {{ question_number }} of {{ total_questions }}
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar"
+                 style="width: {{ (question_number / total_questions * 100)|round }}%;">
+            </div>
+        </div>
+    </div>
+
+    {% if evaluation %}
+    <div class="feedback">
+        <h3>📊 Previous Answer Evaluation</h3>
+
+        <p><strong>Score:</strong> {{ evaluation.score }}</p>
+
+        <p><strong>Feedback:</strong> {{ evaluation.feedback }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card">
+
+        <div class="ai-label">🤖 AI Interviewer</div>
+
+        <h2 class="question">{{ question }}</h2>
+
+    </div>
+
+    <div class="card">
+
+        <form action="/submit-answer"
+              method="POST"
+              onsubmit="showLoading()">
+
+            <input type="hidden"
+                   name="interview_id"
+                   value="{{ interview_id }}">
+
+            <h3>✍️ Your Answer</h3>
+
+            <textarea name="answer"
+                      placeholder="Type your answer here..."
+                      required></textarea>
+
+            <button type="submit" id="submitBtn">
+                Submit & Next Question →
+            </button>
+
+            <div class="loading" id="loading">
+                🤖 AI is evaluating your answer. Please wait...
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+
+    const button = document.getElementById("submitBtn");
+    button.disabled = true;
+    button.textContent = "Evaluating...";
+}
+</script>
+
+</body>
+</html>

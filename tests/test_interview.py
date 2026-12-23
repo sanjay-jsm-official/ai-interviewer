@@ -1,4 +1,4 @@
-from interview_manager import (
+from app.services.interview_manager import (
     create_interview,
     get_next_question,
     submit_answer

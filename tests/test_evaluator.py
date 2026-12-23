@@ -1,4 +1,4 @@
-from answer_evaluator import evaluate_answer
+from app.services.answer_evaluator import evaluate_answer
 
 question = "What is PHP?"
 

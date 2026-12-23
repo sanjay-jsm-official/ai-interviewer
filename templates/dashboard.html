@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Interviewer - Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #172554;
+            color: white;
+            position: fixed;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px;
+            max-width: 1600px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 30px;
+        }
+
+        .welcome {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* Result section */
+
+        .result-section {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+        }
+
+        .result-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #1d4ed8, #172554);
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .score-box h3 {
+            font-size: 15px;
+            font-weight: normal;
+            color: #dbeafe;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .score-label {
+            color: #bfdbfe;
+            font-size: 14px;
+        }
+
+        .result-details {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .result-details h3 {
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+            gap: 10px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span:first-child {
+            color: #64748b;
+        }
+
+        .detail-row strong {
+            text-align: right;
+        }
+
+        .result-actions {
+            margin-top: 22px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty-result {
+            background: #f8fafc;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .empty-result p {
+            color: #64748b;
+            margin: 12px 0 20px;
+        }
+
+        /* Upload section */
+
+        .upload-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .upload-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .upload-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .result-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>🤖 AI Interviewer</h2>
+
+    <a href="/dashboard" class="active">🏠 Dashboard</a>
+    <a href="/login">🚪 Logout</a>
+</aside>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <h1>Dashboard</h1>
+        <p class="welcome">
+            Welcome, {{ user_name }}! Prepare for your next technical interview.
+        </p>
+    </div>
+
+    <!-- Latest Interview Result -->
+
+<!-- Latest Interview Result -->
+
+<section class="result-section">
+
+    <div class="section-heading">
+        <h2>📊 Latest Interview Result</h2>
+    </div>
+
+    {% if latest_result %}
+
+        <div class="result-content">
+
+            <div class="score-box">
+                <h3>Overall Score</h3>
+                <div class="score">{{ latest_result.total_score }}%</div>
+                <div class="score-label">Your latest interview performance</div>
+            </div>
+
+            <div class="result-details">
+                <h3>Interview Summary</h3>
+
+                <div class="detail-row">
+                    <span>Questions Attempted</span>
+                    <strong>{{ latest_result.total_questions }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Interview Date</span>
+                    <strong>{{ latest_result.created_at }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Interview Status</span>
+                    <strong style="color: #16a34a;">Completed</strong>
+                </div>
+
+                {% if resume_filename %}
+                <div class="result-actions">
+                    <a href="/start-interview" class="primary-btn">
+                        Start New Interview →
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+    {% elif resume_filename %}
+
+        <div class="empty-result">
+            <h3>Ready for Your First Interview?</h3>
+            <p>Your resume is uploaded. Start your AI technical interview.</p>
+
+            <a href="/start-interview" class="primary-btn">
+                Start Your First Interview →
+            </a>
+        </div>
+
+    {% else %}
+
+        <div class="empty-result">
+            <h3>No Interview Results Yet</h3>
+            <p>Your interview results will appear here after completing an interview.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+    <!-- Resume Upload -->
+
+    <section class="upload-card">
+
+        <h2>📄 Upload Your Resume</h2>
+
+        <p>
+            Upload your PDF resume to analyze your skills and generate
+            personalized technical interview questions.
+        </p>
+
+        <form action="/upload-resume" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="file" accept=".pdf" required>
+
+            <button type="submit">Upload Resume</button>
+
+        </form>
+
+        {% if message %}
+            <p style="color: green;">{{ message }}</p>
+        {% endif %}
+
+   

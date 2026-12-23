@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        h1 {
+            color: #166534;
+        }
+
+        .feedback {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎉 Congratulations!</h1>
+
+        <h2>Interview Completed</h2>
+
+        <p>You have successfully completed your AI technical interview.</p>
+
+        {% if evaluation %}
+        <div class="feedback">
+            <h3>🤖 AI Evaluation</h3>
+            <pre>{{ evaluation }}</pre>
+        </div>
+        {% endif %}
+
+        <a href="/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

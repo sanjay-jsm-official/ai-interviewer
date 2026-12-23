@@ -1,0 +1,14 @@
+<h2>Upload Your Resume</h2>
+
+<form action="/upload-resume" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".pdf" required>
+    <button type="submit">Upload Resume</button>
+</form>
+
+{% if message %}
+    <p style="color: green;">{{ message }}</p>
+
+    <a href="/start-interview">
+        🎯 Start AI Interview
+    </a>
+{% endif %}

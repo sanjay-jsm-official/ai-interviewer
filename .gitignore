@@ -1,12 +1,13 @@
-# Python virtual environment
-venv/
-
-# API keys
 .env
+.env.*
+!.env.example
 
-# Python cache
+venv/
 __pycache__/
 *.pyc
 
-# Uploaded resumes (may contain personal information)
 uploads/
+logs/
+
+.pytest_cache/
+.vscode/

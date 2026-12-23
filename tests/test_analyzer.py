@@ -1,4 +1,4 @@
-from resume_analyzer import analyze_resume
+from app.services.resume_analyzer import analyze_resume
 
 resume = """
 I have 5 years of experience in Python,

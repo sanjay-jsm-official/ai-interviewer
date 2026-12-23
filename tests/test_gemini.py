@@ -1,4 +1,4 @@
-from question_generator import generate_questions
+from app.services.question_generator import generate_questions
 
 resume_text = """
 I have 14 years of experience in web development.
