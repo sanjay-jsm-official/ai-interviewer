@@ -54,7 +54,7 @@ Instead of asking predefined questions, the system uses Generative AI to underst
 ![Resume Upload](screenshots/login_screen.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashbaord.png)
 
 
 ### Interview Screen
